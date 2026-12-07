@@ -76,8 +76,6 @@ _Note : This version is not available under a git tag_
 
 ## [v1.0.0]
 
-### Target 1.0.0
-
 ### Added
 
 - Added support for CocoTB files (minimal support).
@@ -91,3 +89,26 @@ _Note : This version is not available under a git tag_
 - Corrected rendering of dropdowns on dark mode
 - Corrected the VHDL parser that would ignore "records"
 - Corrected the analysis pass that would crash on unhandled object (loop variables for example).
+
+## [v1.0.1]
+
+### Related issues :
+
+- [Some bugs on Windows](https://github.com/lheywang/sphinx-rtl/issues/2)
+
+### Added
+
+- Added a `resolve_any_ref method` method to the RTLDomain feature to catch and link early the references. This suppresses an MyST-Parser warning.
+- Added a regex expression to remove the Doxygen markers from VHDL Strings (@, !, or <) at the start of the content. This makes the doc cleaner. These comments are still rendered as text.
+
+### Corrected
+
+- Corrected errors on Windows systems with the import system (and most precisely, typings hints).
+- Corrected an issue with the types of data when registering images
+- Corrected the VHDL Parser to not include ports and generics defined in component based instantiation (component xxx in the architecture.). Now, ports and signals must belong to an entity header.
+- Corrected the assignment render that would sometimes show a `<br` raw text.
+
+### Changed
+
+- Changed the warning "WARNING: Duplicate component ..." from a sphinx warning to a sphinx info colored in Yellow. This place the warning closer to the source, while still be seen.
+- The RTLRender now show the instantiation template that correspond to the source language, rather than defaulting to "Verilog". This makes the usage of the doc for VHDL sources more intuitive, while maintaining the original cross template engine.
