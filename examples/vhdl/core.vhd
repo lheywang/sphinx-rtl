@@ -220,6 +220,16 @@ ARCHITECTURE behavioral OF core IS
     -- a pause is issued by the decoder when the instruction currently decoded is going to take more than a CPU cycle.
     SIGNAL pause : STD_LOGIC;
 
+    -- Will the parser import it (shall NOT !)
+    component mux
+        generic (n : positive);
+        port (
+            sel : in positive range 1 to n - 1;
+            din : in std_logic_vector(n - 1 downto 0);
+            q : out std_logic
+        );
+        end component mux;
+
 BEGIN
 
     -- Combinational logic
