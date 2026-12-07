@@ -31,42 +31,50 @@ def get_queries(lang: Language) -> dict[str, Query]:
         "Q_PARAMETERS": Query(
             lang,
             """
-            (generic_clause
-                (interface_list
-                    (interface_declaration
-                        (identifier_list) @param.ids
-                        (simple_mode_indication
-                        (subtype_indication) @param.subtype
-                        (initialiser)? @param.init))))
+            (entity_declaration
+                (entity_head
+                    (generic_clause
+                        (interface_list
+                            (interface_declaration
+                                (identifier_list) @param.ids
+                                (simple_mode_indication
+                                (subtype_indication) @param.subtype
+                                (initialiser)? @param.init))))
 
-            (constant_declaration
-                (identifier_list) @constant.names
-                (subtype_indication) @constant.type
-                (initialiser)? @constant.init
-            ) @constant.node
+                    (constant_declaration
+                        (identifier_list) @constant.names
+                        (subtype_indication) @constant.type
+                        (initialiser)? @constant.init
+                    ) @constant.node
+                )
+            )
             """,
         ),
         "Q_PORTS": Query(
             lang,
             """
-            (port_clause
-                (interface_list
-                    [
-                    (interface_declaration
-                        (identifier_list) @port.ids
-                        (simple_mode_indication
-                            (mode)? @port.mode
-                            (subtype_indication) @port.subtype
+            (entity_declaration
+                (entity_head
+                    (port_clause
+                        (interface_list
+                            [
+                            (interface_declaration
+                                (identifier_list) @port.ids
+                                (simple_mode_indication
+                                    (mode)? @port.mode
+                                    (subtype_indication) @port.subtype
+                                )
+                            )
+                            (interface_signal_declaration
+                                (identifier_list) @port.ids
+                                (simple_mode_indication
+                                    (mode)? @port.mode
+                                    (subtype_indication) @port.subtype
+                                )
+                            )
+                            ]
                         )
                     )
-                    (interface_signal_declaration
-                        (identifier_list) @port.ids
-                        (simple_mode_indication
-                            (mode)? @port.mode
-                            (subtype_indication) @port.subtype
-                        )
-                    )
-                    ]
                 )
             )
             """,

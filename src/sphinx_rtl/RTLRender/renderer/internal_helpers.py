@@ -135,8 +135,6 @@ class RTLRenderUtils:
                 table_content.append(element_name)
             if "direction" in headers_l:
                 table_content.append(element_dir)
-            if "description" in headers_l:
-                table_content.append(element_desc)
             if "type" in headers_l:
                 table_content.append(element_type)
             if "size" in headers_l:
@@ -147,13 +145,13 @@ class RTLRenderUtils:
                 table_content.append(element_pol)
             if "fanout" in headers_l:
                 table_content.append(fanout_badge)
+            if "description" in headers_l:
+                table_content.append(element_desc)
 
         elif type(element) is Signal:
 
             if "name" in headers_l:
                 table_content.append(element_name)
-            if "description" in headers_l:
-                table_content.append(element_desc)
             if "type" in headers_l:
                 table_content.append(element_type)
             if "size" in headers_l:
@@ -162,6 +160,8 @@ class RTLRenderUtils:
                 table_content.append(element_kind)
             if "fanout" in headers_l:
                 table_content.append(fanout_badge)
+            if "description" in headers_l:
+                table_content.append(element_desc)
 
         # Render the table as needed
         render_table_line(

@@ -17,7 +17,7 @@ from sphinx.domains import Domain, ObjType
 from sphinx.environment import BuildEnvironment
 from sphinx.roles import XRefRole
 from sphinx.util import logging
-from sphinx._cli.util.colour import blue, darkgray
+from sphinx._cli.util.colour import blue, darkgray, yellow
 from sphinx.util.nodes import make_refnode
 from pathlib import Path
 from sphinx_rtl.models import Component
@@ -210,8 +210,10 @@ class RTLDomain(Domain):
             self.data["comp_to_doc"][component.name] = docname
             return
 
-        logger.warning(
-            f"Duplicate component (name={component.name}) insertion required. Action ignored."
+        logger.info(
+            yellow(
+                f"WARNING : Duplicate component (name={component.name}) insertion required. Action ignored."
+            ),
         )
         return
 
@@ -281,6 +283,32 @@ class RTLDomain(Domain):
             title=title,
         )
         return refnode
+
+    def resolve_any_xref(
+        self,
+        env: BuildEnvironment,
+        fromdocname: str,
+        builder: Builder,
+        target: str,
+        node: pending_xref,
+        contnode: nodes.Element,
+    ) -> list[tuple[str, nodes.reference]]:
+
+        if "/" in target or "#" in target:
+            return []
+
+        ref = self.resolve_missing_xref(
+            env=env,
+            fromdocname=fromdocname,
+            builder=builder,
+            typ="",
+            target=target,
+            node=node,
+            contnode=contnode,
+        )
+        if isinstance(ref, nodes.reference):
+            return [(f"{self.name}:any", ref)]
+        return []
 
     def get_objects(self) -> Iterable[tuple[str, str, str, str, str, int]]:
         """

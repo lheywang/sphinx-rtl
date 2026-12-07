@@ -65,14 +65,14 @@ class PortRTLRender:
         headers = [
             "Name",
             "Direction",
-            "Description",
             "Type",
             "Size",
             "Kind",
             "Polarity",
             "Fanout",
+            "Description",
         ]
-        widths = [1, 3, 3, 1, 2, 2, 1]
+        widths = [12, 9, 14, 12, 13, 7, 33]
 
         # Initialize some cache for the badges
         clocks: dict[str, nodes.Element] = {}

@@ -83,7 +83,7 @@ class RTLRenderTransform(SphinxPostTransform):
             if uri not in self.env.images:
                 self.env.images[uri] = ({self.env.docname}, dest_name)
             else:
-                self.env.images[uri].add(self.env.docname)  # type: ignore
+                self.env.images[uri][0].add(self.env.docname)
 
             # Note the dependency
             resolved_path = Path(self.env.srcdir) / uri

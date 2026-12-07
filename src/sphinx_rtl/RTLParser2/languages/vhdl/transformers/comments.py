@@ -6,10 +6,16 @@
 # ----------------------------------------------------------------------------
 
 # Import
+import re
 from tree_sitter import Node
 
 from sphinx_rtl.models import Comment
 from sphinx_rtl.RTLParser2.languages.utils import get_text, get_line
+
+# Define the common regex
+DOXYGEN_CLEANER = re.compile(
+    r"^[ \t]*(?:[!<]+[ \t]*)?(?:[@\\]\w+[ \t]*)?", re.MULTILINE
+)
 
 
 # Functions
@@ -35,6 +41,15 @@ def VHDLTransformerComment(
     # If there's things before our token, we set the comment as inline.
     prefix = prefix.strip().removeprefix("--").strip()
     is_inline = bool(prefix.strip())
+
+    # As an attempt to not fail badly with doxygen comments, we try to remove the markers at the
+    # start of the lines. Not supported in the meaning it won't add any information, but it
+    # won't pollute the doc.
+    content = DOXYGEN_CLEANER.sub("", content)
+
+    # Capitalize the first letter to make that more "human"
+    if content:
+        content = content[0].upper() + content[1:]
 
     # Build an object
     return Comment(line=line, content=content, merge_authorized=not is_inline)

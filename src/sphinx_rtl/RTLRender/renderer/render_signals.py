@@ -12,10 +12,7 @@ from sphinx_rtl.models import Component, Signal
 from sphinx_rtl.RTLRender.helpers import (
     BadgeColor,
     render_badge,
-    render_ref,
     render_dropdown,
-    render_markdown,
-    render_flex_array,
     TreeRenderer,
 )
 from ..classifier import ElementClassifier
@@ -72,13 +69,13 @@ class SignalRTLRender:
         # Configure the table
         headers = [
             "Name",
-            "Description",
             "Type",
             "Size",
             "Kind",
             "Fanout",
+            "Description",
         ]
-        widths = [1, 3, 1, 2, 2]
+        widths = [12, 14, 12, 7, 33]
 
         # Build the caches
         clocks: dict[str, nodes.Element] = {}

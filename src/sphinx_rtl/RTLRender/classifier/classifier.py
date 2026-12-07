@@ -20,7 +20,7 @@ class GroupNode(Generic[T]):
 
     name: str = ""
     items: list[T] = field(default_factory=list)
-    children: dict[str, GroupNode[T]] = field(default_factory=dict)
+    children: dict[str, "GroupNode[T]"] = field(default_factory=dict)
 
     @property
     def count(self) -> int:

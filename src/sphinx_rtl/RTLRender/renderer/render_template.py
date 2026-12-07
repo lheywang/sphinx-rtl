@@ -71,8 +71,16 @@ class TemplateRTLRender:
         # This let the page small enough to be read by humans.
         dd, body = render_dropdown(title, is_open=True)
 
+        # Shall we select a default language on it ?
+        default = None
+        for lang in INSTANCE_LANGUAGES:
+            if comp.lang.lower() in lang.lower():
+                default = lang
+
         # Add a tabs elements into it
-        tab_head, tab_elements = render_tabs(INSTANCE_LANGUAGES, group="RTL")
+        tab_head, tab_elements = render_tabs(
+            INSTANCE_LANGUAGES, group="RTL", default=default
+        )
 
         # For each languages, fetch the current rendering
         for lang, tab in tab_elements.items():

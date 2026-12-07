@@ -10,7 +10,11 @@ from docutils import nodes
 from sphinx_design.tabs import sd_tab_label
 
 
-def render_tabs(titles, group="rtl"):
+def render_tabs(
+    titles,
+    group="rtl",
+    default: str | None = None,
+):
 
     # Building the top level container.
     tab_set = nodes.container(
@@ -24,6 +28,10 @@ def render_tabs(titles, group="rtl"):
 
         # Create the container
         item = nodes.container(is_div=True, design_component="tab-item")
+
+        if default is not None and title == default:
+            item["selected"] = True
+
         label = sd_tab_label(
             "", "", nodes.inline(title, title), classes=["sd-tab-label"]
         )

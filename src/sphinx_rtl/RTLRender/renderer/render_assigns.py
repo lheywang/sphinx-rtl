@@ -101,14 +101,14 @@ class AssignRTLRender:
             )
 
             # Add the description
-            description = nodes.paragraph()
+            assign_par = nodes.paragraph()
 
             if assign.description:
-                description += render_markdown(
+                assign_par += render_markdown(
                     assign.description, comp.file.path, self.parent.base_doc
                 )
-                description += nodes.inline("<br>", "<br>")
 
+            description = nodes.paragraph()
             description += nodes.strong(
                 text=f"Source{"s" if len(assign.source) > 1 else ""} : "
             )
@@ -129,7 +129,9 @@ class AssignRTLRender:
                 description += nodes.inline(" ", " ")
 
             element_list.append(target)
-            description_list.append(description)
-
+            if assign_par:
+                description_list.append([assign_par, description])
+            else:
+                description_list.append([description])
         # render the list
         body += render_def_list(element_list, description_list)

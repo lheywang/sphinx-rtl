@@ -9,9 +9,9 @@
 from dataclasses import dataclass, field, fields
 from pprint import pformat
 from pathlib import Path
-import tomllib
 import copy
 from sphinx.util import logging
+from typing import Self
 
 # Configure the logger
 logger = logging.getLogger(__name__)
@@ -104,7 +104,7 @@ class RTLConfig:
     # ----------------------------------------------------------------------------
     # FUNCTIONS
     # ----------------------------------------------------------------------------
-    def merge(self, override: RTLConfig) -> RTLConfig:
+    def merge(self, override: Self) -> Self:
         """
         Merge two elements into ourselves, and return a copy of us.
         """

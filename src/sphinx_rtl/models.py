@@ -10,7 +10,7 @@
 import json
 import copy
 from dataclasses import dataclass, field, fields
-from typing import Any
+from typing import Any, Self
 from pprint import pformat
 from pathlib import Path
 from cattrs import Converter
@@ -455,7 +455,7 @@ class ComponentConfig:
         formatted = pformat(data, indent=2, width=120, sort_dicts=False)
         return f"{self.__class__.__name__} (\n{formatted}\n)\n"
 
-    def merge(self, override: ComponentConfig) -> ComponentConfig:
+    def merge(self, override: Self) -> Self:
         """
         Merge two elements into ourselves, and return a copy of us.
         """
