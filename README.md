@@ -127,17 +127,12 @@ Add this line in the conf.py file you used for your sphinx documentation.
 extensions = ["sphinx-rtl"]
 ```
 
-Even if the extension does support any width of prints via the support of lateral scrollbar, It's recommended to add these lines to your conf.py file
-
-```py
-html_theme_options = {
-    "page_width": "1800px",
-    "body_max_width": "auto",
-    "sidebar_width": "280px",
-}
-```
-
-This will make the reading wider, fitting the tables used with a cleaner aspect.
+> ℹ️ **INFO**
+> Most of the theme are tailored for software, which goes quite against our needs in hardware development.
+>
+> Therefore, most content are quite limited in terms of width, which makes the array too narrow for the required information.
+> I suggest modifying this behavior by yourself, as the method is generally on applicable to a single theme and does not
+> make sense to be included in this documentation.
 
 #### Configure the used files :
 
