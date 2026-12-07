@@ -1,0 +1,13 @@
+.content {
+  width: 100% !important;
+  max-width: 90rem !important;
+}
+
+.article-container {
+  max-width: 100% !important;
+}
+
+.table-wrapper,
+.table-wrapper > table {
+  width: 100%;
+}

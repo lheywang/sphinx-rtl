@@ -21,9 +21,16 @@ release = "1.0.0"
 # Ensure extensions
 extensions = ["sphinx_rtl"]
 
+html_static_path = ["_static"]
+html_css_files = ["custom.css"]
 
 html_theme_options = {
-    "body_max_width": "auto",
+    "light_css_variables": {
+        "article-container-max-width": "75rem",
+    },
+    "dark_css_variables": {
+        "article-container-max-width": "75rem",
+    },
 }
 
 # Configure the project
