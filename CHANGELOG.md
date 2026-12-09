@@ -112,3 +112,13 @@ _Note : This version is not available under a git tag_
 
 - Changed the warning "WARNING: Duplicate component ..." from a sphinx warning to a sphinx info colored in Yellow. This place the warning closer to the source, while still be seen.
 - The RTLRender now show the instantiation template that correspond to the source language, rather than defaulting to "Verilog". This makes the usage of the doc for VHDL sources more intuitive, while maintaining the original cross template engine.
+
+## [v1.0.2]
+
+### Related issues :
+
+- [Instantiation order](https://github.com/lheywang/sphinx-rtl/issues/4)
+
+### Corrected
+
+- Corrected the instantiation order in the models.py file. This was causing a fatal error on Windows systems.

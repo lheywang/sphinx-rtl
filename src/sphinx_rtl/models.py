@@ -133,22 +133,6 @@ class Enum(Element):
 
 
 @dataclass(slots=True)
-class Structure(Element):
-    """
-    Store the element contained within a structure.
-
-    Inherit from : Element
-
-    Fields :
-        - signals:          A list of signals to be stored within the struct.
-        - isPacked :        Is the struct packed ?
-    """
-
-    signals: list[Signal] = field(default_factory=list)
-    isPacked: bool = False
-
-
-@dataclass(slots=True)
 class Import(Element):
     """
     Store the different values for a single import (Verilog Only) entry.
@@ -279,6 +263,22 @@ class Function(Element):
 
     func_inputs: list[Port] = field(default_factory=list)
     func_outputs: list[Port] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class Structure(Element):
+    """
+    Store the element contained within a structure.
+
+    Inherit from : Element
+
+    Fields :
+        - signals:          A list of signals to be stored within the struct.
+        - isPacked :        Is the struct packed ?
+    """
+
+    signals: list[Signal] = field(default_factory=list)
+    isPacked: bool = False
 
 
 @dataclass(slots=True)
