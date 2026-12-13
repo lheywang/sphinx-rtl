@@ -92,7 +92,7 @@ _Note : This version is not available under a git tag_
 
 ## [v1.0.1]
 
-### Related issues :
+### Related issues
 
 - [Some bugs on Windows](https://github.com/lheywang/sphinx-rtl/issues/2)
 
@@ -115,10 +115,30 @@ _Note : This version is not available under a git tag_
 
 ## [v1.0.2]
 
-### Related issues :
+### Related issues
 
 - [Instantiation order](https://github.com/lheywang/sphinx-rtl/issues/4)
 
 ### Corrected
 
 - Corrected the instantiation order in the models.py file. This was causing a fatal error on Windows systems.
+
+## [v1.1.0] / [v1.1.1]
+
+### Related issues
+
+- [Idea : SVG Instantiation graphs](https://github.com/lheywang/sphinx-rtl/issues/3)
+
+### Added
+
+- Added hierarchy displaying for modules, included in the native configuration (as an HTML list + some CSS).
+
+### Changed
+
+- Changed the module names to a nice cyan badge.
+
+### Corrected
+
+- Corrected some broken links on module names
+- Corrected the missing .css file for the custom theme, to make the render a bit more "compact".
+- Removed an unwanted print in the VHDL Transformer file

@@ -34,7 +34,7 @@ class HierarchyRTLRender:
 
     def render(self, root: nodes.section, comp: Component) -> None:
         """
-        Render the component modules.
+        Render the component Hierarchy.
         """
 
         # Do we have anything to render ?
@@ -78,9 +78,6 @@ class HierarchyRTLRender:
         direct_children: Counter[str],
         all_components: dict[str, Component],
     ) -> nodes.bullet_list:
-        """
-        Build a flat 1-hop tree: [parents ('..')] -> current -> [direct children].
-        """
         current_ul = render_bullet_list(
             [self._format_node(comp.name, comp.name, True)],
             classes=[] if comp.parents else ["rtl-tree", "sd-m-3"],
@@ -112,9 +109,6 @@ class HierarchyRTLRender:
         display: str,
         is_current: bool = False,
     ) -> nodes.paragraph:
-        """
-        Format a single node label with badges and cross-references.
-        """
         inline_nodes = nodes.paragraph()
 
         if is_current:

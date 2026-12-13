@@ -11,7 +11,7 @@ sphinx_rtl = ["_static/*.css"]
 
 [project]
 name = "sphinx-rtl"
-version = "1.1.0"
+version = "1.1.1"
 description = "A sphinx extension to build documentation for Hardware RTL, by an RTL engineer !"
 readme = "README.md"
 requires-python = ">=3.11"
