@@ -96,6 +96,10 @@ class RTLAnalyse:
                 )
                 logger.debug(traceback.format_exc())
 
+        # Do we need to resolve the parents ?
+        if any(comp.render.resolveModules == True for comp in components.values()):
+            self._resolve_parents(components)
+
         # Emit an event before returning
         if self.app is not None:
             self.app.emit("rtl-post-analysis", self.app, self.env, components)
@@ -161,7 +165,7 @@ class RTLAnalyse:
         # ------------------------------
         # COMMON ANALYSIS
         # ------------------------------
-        output = self._standard_analyse_component(component, all)
+        self._standard_analyse_component(component, all)
 
         # ------------------------------
         # INFER IOs
@@ -260,3 +264,29 @@ class RTLAnalyse:
         """
 
         return bind_modports(component)
+
+    def _resolve_parents(self, components: dict[str, Component]) -> None:
+        """
+        Fill the parents fields from the Components, if needed.
+        This enable the hierarchy printing on the pages !
+        """
+
+        # All all uniques parents for the modules
+        for p_name, p_comp in components.items():
+
+            # is the component enabled ?
+            if not p_comp.render.resolveModules:
+                continue
+
+            # Build an array of unique children
+            unique_childrens = {
+                mod.entity
+                for mod in p_comp.modules
+                if mod.entity and mod.entity in components
+            }
+            for c_name in unique_childrens:
+                components[c_name].parents.append(p_name)
+
+        # Sort them to ensure the system remains deterministic
+        for comp in components.values():
+            comp.parents.sort()

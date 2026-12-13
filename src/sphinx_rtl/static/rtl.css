@@ -3,7 +3,7 @@
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .rtl-table-wrapper table.sd-table {
@@ -16,6 +16,7 @@
   white-space: nowrap;
   vertical-align: middle;
 }
+
 .rtl-table-wrapper table.sd-table td:last-child {
   white-space: normal;
   min-width: 250px;
@@ -24,16 +25,8 @@
 
 .rtl-table-wrapper table.sd-table td,
 .rtl-table-wrapper table.sd-table th {
+  padding: 0.2rem 0.2rem !important;
   vertical-align: middle !important;
-}
-
-.rtl-table-wrapper table.sd-table td p {
-  margin-bottom: 0 !important;
-  margin-top: 0 !important;
-}
-
-.rtl-table-wrapper table.sd-table tbody tr:nth-of-type(even) {
-  background-color: rgba(127, 127, 127, 0.04);
 }
 
 a.reference:has(.sd-badge),
@@ -94,4 +87,55 @@ code.literal {
   --sd-card-border-color: #ffc107;
   --sd-card-border-width: 2px;
   box-shadow: 0 2px 5px rgba(255, 193, 7, 0.2);
+}
+
+ul.rtl-tree,
+ul.rtl-tree ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 1.15rem;
+  position: relative;
+}
+
+ul.rtl-tree {
+  padding-left: 0.2rem;
+  margin: 0.25rem 0;
+}
+
+ul.rtl-tree li {
+  position: relative;
+  padding: 0.1rem 0 0.1rem 0.95rem;
+  margin: 0;
+}
+
+ul.rtl-tree li > p {
+  margin: 0 !important;
+  line-height: 1.35;
+}
+
+ul.rtl-tree ul li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+ul.rtl-tree ul li::after {
+  content: "";
+  position: absolute;
+  top: 0.78rem;
+  left: 0;
+  width: 0.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+ul.rtl-tree ul li:last-child::before {
+  height: 0.78rem;
+  bottom: auto;
 }

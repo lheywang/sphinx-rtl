@@ -6,9 +6,12 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 include = ["sphinx_rtl*"]
 
+[tool.setuptools.package-data]
+sphinx_rtl = ["_static/*.css"]
+
 [project]
 name = "sphinx-rtl"
-version = "1.0.2"
+version = "1.1.0"
 description = "A sphinx extension to build documentation for Hardware RTL, by an RTL engineer !"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -67,7 +70,7 @@ dependencies = [
 [project.urls]
 PyPI = "https://pypi.org/project/sphinx-rtl/"
 Repository = "https://github.com/lheywang/sphinx-rtl"
-Demonstration = "https://example.com"
+Demonstration = "https://lheywang.github.io/sphinx-rtl/"
 Issues = "https://github.com/lheywang/sphinx-rtl/issues"
 Changelog = "https://github.com/lheywang/sphinx-rtl/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/lheywang/sphinx-rtl/blob/main/README.md"

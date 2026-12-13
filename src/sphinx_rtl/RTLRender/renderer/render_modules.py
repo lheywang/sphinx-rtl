@@ -80,8 +80,13 @@ class ModuleRTLRender:
             module_title = nodes.paragraph()
             module_title += nodes.inline(text="• ")
 
-            module_title += nodes.Text(f"{module.entity} :")
-            module_title += nodes.inline(" ", " ")
+            module_title += use_ref(
+                "",
+                module.entity,
+                "",
+                render_badge(module.entity, BadgeColor.CYAN, outline=True),
+            )
+            module_title += nodes.inline(" : ", " : ")
 
             if module.name:
                 module_title += render_ref(

@@ -20,12 +20,15 @@ def render_bullet_list(
         | nodes.literal
         | nodes.paragraph
     ],
+    classes: list[str] | None = None,
 ) -> nodes.bullet_list:
     """
     Build a list from the passed elements.
     """
 
-    blist = nodes.bullet_list(classes=["sd-list-unstyled", "sd-m-3"])
+    blist = nodes.bullet_list(
+        classes=classes if classes is not None else ["sd-list-unstyled", "sd-m-3"]
+    )
 
     for element in elements:
 
@@ -67,12 +70,15 @@ def render_def_list(
         | nodes.literal
         | nodes.definition
     ],
+    classes: list[str] | None = None,
 ) -> nodes.definition_list:
     """
     Render a definition list
     """
 
-    dlist = nodes.definition_list(classes=["sd-m-3"])
+    dlist = nodes.definition_list(
+        classes=classes if classes is not None else ["sd-m-3"]
+    )
 
     for element, definition in zip(elements, definitions):
         item = nodes.definition_list_item()

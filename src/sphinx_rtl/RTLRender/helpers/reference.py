@@ -15,7 +15,11 @@ def make_ref_id(name: str, comp: str, name_type: str):
     """
     Build the reference name
     """
-    return f"{comp}-{name_type}-{name}"
+    if name:
+        return f"{comp}-{name_type}-{name}"
+    if name_type:
+        return f"{comp}-{name_type}"
+    return f"{comp}"
 
 
 def render_ref(

@@ -24,6 +24,7 @@ from .renderer import (
     EnumRTLRender,
     FileInfoRTLRender,
     FunctionRTLRender,
+    HierarchyRTLRender,
     ImportRTLRender,
     ModportRTLRender,
     ModuleRTLRender,
@@ -82,6 +83,7 @@ class RTLRender:
         self.enum = EnumRTLRender(self)
         self.file_info = FileInfoRTLRender(self)
         self.function = FunctionRTLRender(self)
+        self.hierarchy = HierarchyRTLRender(self)
         self.imports = ImportRTLRender(self)
         self.modport = ModportRTLRender(self)
         self.module = ModuleRTLRender(self)
@@ -226,6 +228,7 @@ class RTLRender:
 
         # Common module header
         self.file_info.render(context, component)
+        self.hierarchy.render(context, component)
 
         # Emit an event before the elements rendering
         self.app.emit("rtl-post-card-rendering", self.app, self.env, context, component)
@@ -271,6 +274,7 @@ class RTLRender:
 
         # Common module header
         self.file_info.render(context, component)
+        self.hierarchy.render(context, component)
 
         # Emit an event before the elements rendering
         self.app.emit("rtl-post-card-rendering", self.app, self.env, context, component)

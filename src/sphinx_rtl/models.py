@@ -609,6 +609,7 @@ class Component:
         - assigns :         The list of internal assignments.
         - interfaces :      The list of available interfaces. Only exposed when this file describe at least an interface.
         - modules :         The list of included elements within the design.
+        - parents :         The list of modules that include this component.
         - functions :       The list of functions the element may define.
         - structures :      The list of structures the element may define.
 
@@ -650,6 +651,7 @@ class Component:
     assigns: list[Assignment] = field(default_factory=list)
     modports: list[Modport] = field(default_factory=list)
     modules: list[Module] = field(default_factory=list)
+    parents: list[str] = field(default_factory=list)
     functions: list[Function] = field(default_factory=list)
     structures: list[Structure] = field(default_factory=list)
 

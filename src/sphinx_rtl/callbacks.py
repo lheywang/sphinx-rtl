@@ -6,10 +6,12 @@
 # ----------------------------------------------------------------------------
 
 # Imports
+from importlib.resources import as_file, files
 from pathlib import Path
 from sphinx.application import Sphinx
 from sphinx.environment import BuildEnvironment
 from sphinx.util import logging
+from sphinx.util.fileutil import copy_asset
 from sphinx._cli.util.colour import bold, blue, darkgray
 from sphinx_rtl.RTLConfig import RTLConfig
 from sphinx_rtl.RTLAnalyse import RTLAnalyse
@@ -30,10 +32,7 @@ def on_builder_inited(app: Sphinx) -> None:
     """
     Initialize the different classes and engines.
     """
-    root_dir = Path(app.confdir)
-    # config = RTLConfig.discover(root_dir)
-    domain: RTLDomain = app.env.get_domain("rtl")  # type: ignore
-    # domain.data["base_config"] = config
+    pass
 
 
 def on_env_get_outdated(
@@ -149,6 +148,18 @@ def on_build_finished(app: Sphinx, exception: Exception | None) -> None:
         # Now, we can export them
         logger.info(blue(f"[INFO] Writing stripped database : {target}"))
         serialize_components(cleaned, target)
+
+    # Copy the missing assets ?
+    if getattr(app.builder, "format", None) != "html":
+        return
+
+    static_out = Path(app.outdir) / "_static"
+    static_out.mkdir(parents=True, exist_ok=True)
+
+    css_resource = files("sphinx_rtl").joinpath("static", "rtl.css")
+    with as_file(css_resource) as css_path:
+        if css_path.is_file():
+            copy_asset(str(css_path), str(static_out), force=True)
 
 
 def on_missing_reference(app: Sphinx, env: BuildEnvironment, node, contnode):

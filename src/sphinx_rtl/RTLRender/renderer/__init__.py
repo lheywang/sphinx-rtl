@@ -12,6 +12,7 @@ from .render_assigns import AssignRTLRender
 from .render_enums import EnumRTLRender
 from .render_file_info import FileInfoRTLRender
 from .render_functions import FunctionRTLRender
+from .render_hierarchy import HierarchyRTLRender
 from .render_imports import ImportRTLRender
 from .render_modports import ModportRTLRender
 from .render_modules import ModuleRTLRender
