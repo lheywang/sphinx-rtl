@@ -37,7 +37,7 @@ html_theme_options = {
 rtl_config = RTLConfig()
 rtl_config.configure_shown_elements()
 rtl_config.configure_resolution(modules=True)
-# rtl_config.add_public_output("db.json")
+rtl_config.add_public_output("db.json")
 # rtl_config.add_public_output("backup/db_bckp.json")
 # rtl_config.add_private_output("db_nda.json")
 # rtl_config.add_component_source("../examples/db_nda.json")
