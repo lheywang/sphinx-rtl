@@ -81,8 +81,6 @@ def VHDLTransformerType(
                 Signal(name=field_name, line=field_line, hdl_type=typ, hdl_size=size)
             )
 
-            print(Signal(name=field_name, line=field_line, hdl_type=typ, hdl_size=size))
-
         ret = Structure(
             name=name, description="", line=line, signals=signals, isPacked=False
         )
